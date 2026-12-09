@@ -42,6 +42,12 @@ extension EditorStateSelection on EditorState {
       return null;
     }
 
+    // No visible nodes, e.g. a tall header fills the viewport. _findCloseNode
+    // would clamp to (0, -1) and throw.
+    if (sortedNodes.isEmpty || start > end) {
+      return null;
+    }
+
     var min = _findCloseNode(
       sortedNodes,
       start,
