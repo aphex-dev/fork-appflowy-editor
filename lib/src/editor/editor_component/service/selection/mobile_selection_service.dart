@@ -2,7 +2,6 @@ import 'dart:async';
 
 import 'package:appflowy_editor/appflowy_editor.dart';
 import 'package:appflowy_editor/src/editor/editor_component/service/selection/mobile_magnifier.dart';
-import 'package:appflowy_editor/src/editor/editor_component/service/selection/shared.dart';
 import 'package:appflowy_editor/src/editor/util/platform_extension.dart';
 import 'package:appflowy_editor/src/render/selection/mobile_basic_handle.dart';
 import 'package:appflowy_editor/src/render/selection/mobile_collapsed_handle.dart';
@@ -488,6 +487,10 @@ class _MobileSelectionServiceWidgetState
     final List<Node> sortedNodes = editorState.getVisibleNodes(
       context.read<EditorScrollController>(),
     );
+
+    if (sortedNodes.isEmpty) {
+      return null;
+    }
 
     return editorState.getNodeInOffset(
       sortedNodes,
